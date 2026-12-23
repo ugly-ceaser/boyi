@@ -1,0 +1,54 @@
+/*
+ * Desktop: a "plate" beside the content, like an illustration facing the text
+ * in a book. The tree stays in view for the whole homepage.
+ * Smaller screens: the same tree becomes a quiet, fixed layer behind the text.
+ */
+.panel {
+  pointer-events: none;
+}
+
+.sticky {
+  height: 100%;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Until the browser has matched the tree to the scroll position, keep it
+   hidden; without JavaScript the finished tree appears after a moment. */
+.svg[data-ready="false"] {
+  opacity: 0;
+  animation: tree-fallback 600ms ease 2.5s forwards;
+}
+@keyframes tree-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 75rem) {
+  .panel {
+    border-left: var(--line);
+  }
+  .sticky {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    padding: clamp(1.5rem, 3vh, 2.5rem) clamp(1rem, 2vw, 2rem);
+  }
+}
+
+@media (max-width: 74.99rem) {
+  .panel {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    z-index: -1;
+  }
+  .sticky {
+    padding: 1.5rem var(--gutter) 4.5rem;
+    opacity: 0.22;
+  }
+}

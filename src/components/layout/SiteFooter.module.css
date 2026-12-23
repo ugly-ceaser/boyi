@@ -1,0 +1,77 @@
+.footer {
+  background: var(--forest);
+  color: color-mix(in oklch, var(--ivory) 82%, var(--forest));
+  padding-block: var(--s-7) var(--s-4);
+  padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+}
+.footer a {
+  color: var(--ivory);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 320ms var(--ease-grow);
+}
+.footer a:hover {
+  background-size: 100% 1px;
+}
+.footer :focus-visible {
+  outline-color: var(--ivory);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--s-5);
+}
+.logo {
+  width: 8.5rem;
+  height: auto;
+}
+.tagline {
+  margin-top: var(--s-3);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ivory);
+  letter-spacing: -0.01em;
+}
+.heading {
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  color: var(--sage);
+  margin-bottom: var(--s-2);
+}
+.col ul {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-small);
+}
+.small {
+  font-size: var(--fs-small);
+  margin-bottom: 0.75rem;
+}
+.col :global(span) {
+  color: inherit;
+}
+.base {
+  margin-top: var(--s-7);
+  padding-top: var(--s-3);
+  border-top: 1px solid color-mix(in srgb, var(--ivory) 18%, transparent);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: 0.8125rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,12 @@
+.head {
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: var(--line);
+}
+.title {
+  font-size: clamp(2.5rem, 4.4vw + 1rem, 4.5rem);
+  max-width: 16ch;
+}
+.lede {
+  margin-top: var(--s-3);
+  color: var(--ink-2);
+}

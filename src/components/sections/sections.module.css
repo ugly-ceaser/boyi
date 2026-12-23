@@ -1,0 +1,736 @@
+/* ==========================================================================
+   Shared section layouts. One chapter per section, one idea per screen.
+   ========================================================================== */
+
+.gapTop {
+  margin-top: var(--s-3);
+}
+.sectionHead {
+  max-width: 46rem;
+  margin-bottom: var(--s-6);
+}
+.closing {
+  margin-top: var(--s-6);
+}
+.closingRow {
+  margin-top: var(--s-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  flex-wrap: wrap;
+}
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--s-4);
+}
+.center {
+  justify-content: center;
+}
+
+/* Application status ---------------------------------------------------- */
+.status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  margin-top: var(--s-3);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+.status a {
+  color: var(--forest);
+  text-underline-offset: 3px;
+}
+.statusDot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--clay);
+  transform: translateY(-1px);
+}
+.status[data-status="open"] .statusDot {
+  background: var(--sage);
+  border-color: var(--forest);
+}
+
+/* 01 Hero ----------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: clamp(3rem, 9vh, 6rem);
+}
+
+/* Scroll cue, centred in the content column at the foot of the hero */
+.scrollCue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3.5vh, 2rem);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: color var(--dur) var(--ease-grow);
+}
+.scrollCue:hover {
+  color: var(--forest);
+}
+.scrollCue:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.scrollLabel {
+  font-size: var(--fs-small);
+}
+.scrollTrack {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 2.75rem;
+  background: var(--hairline);
+  overflow: visible;
+}
+.scrollSeed {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5px;
+  height: 7px;
+  margin-left: -2.5px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--clay);
+  animation: seed-fall 2.2s var(--ease-grow) infinite;
+}
+@keyframes seed-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2.4rem);
+    opacity: 0;
+  }
+}
+/* Fades away as soon as the visitor starts scrolling. */
+@supports (animation-timeline: scroll()) {
+  .scrollCue {
+    animation: cue-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 12rem;
+  }
+}
+@keyframes cue-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrollSeed {
+    animation: none;
+    top: 40%;
+  }
+}
+@media (max-height: 560px) {
+  .scrollCue {
+    display: none;
+  }
+}
+/* Centred within the content (left) column, not across the whole viewport. */
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  text-align: center;
+}
+.heroCopy > :global(.label) {
+  margin-bottom: 0;
+}
+.heroTitle {
+  max-width: 10ch;
+  text-wrap: balance;
+  font-size: clamp(3rem, 4.4vw + 1rem, 6rem);
+  line-height: 0.98;
+}
+.heroLede {
+  max-width: 30rem;
+  color: var(--ink-2);
+}
+.heroCtas {
+  justify-content: center;
+  margin-top: var(--s-1);
+}
+
+/* 02 Philosophy ------------------------------------------------------------ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-4) clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.subtitle {
+  margin-top: var(--s-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1vw + 1rem, 1.625rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+  max-width: 24ch;
+}
+.prose {
+  max-width: var(--measure);
+}
+.emphasis {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--forest);
+}
+.principles {
+  list-style: none;
+  margin-top: var(--s-7);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5) clamp(1.5rem, 3vw, 3rem);
+}
+.principle h3 {
+  margin-bottom: 0.5rem;
+}
+.illus {
+  aspect-ratio: 1;
+  margin-bottom: var(--s-3);
+  border-bottom: var(--line);
+}
+.illus img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 03 Start your journey ---------------------------------------------------- */
+.startBand {
+  background: var(--paper);
+}
+.startGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.startAside img {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.quote {
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: var(--line);
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 0.8vw + 1rem, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+
+/* 04 Farm ------------------------------------------------------------------ */
+.farmGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: var(--s-4);
+}
+.farmCard[data-wide="true"] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: end;
+}
+.farmCard[data-wide="true"] figure {
+  grid-row: span 2;
+  margin-bottom: 0;
+}
+.farmCard figure {
+  margin-bottom: var(--s-3);
+}
+.farmCard h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* 05 Experience -------------------------------------------------------------- */
+.experience {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--line);
+}
+.expItem {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: center;
+  padding: var(--s-4) var(--s-3) var(--s-4) 0;
+  border-bottom: var(--line);
+}
+.expItem:nth-child(odd) {
+  border-right: var(--line);
+}
+.expItem:nth-child(even) {
+  padding-left: var(--s-4);
+}
+.expItem h3 {
+  margin-bottom: 0.375rem;
+}
+.expIllus img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* 06 Journey timeline ---------------------------------------------------------- */
+.journeyBand {
+  background: var(--paper);
+}
+.timeline {
+  list-style: none;
+  counter-reset: stage;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-3);
+  position: relative;
+}
+/* The root line connecting every stage */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  top: 4.25rem;
+  height: 1px;
+  background: var(--sage);
+}
+.stageItem {
+  position: relative;
+}
+.glyph {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--s-3);
+  background: var(--paper);
+  position: relative;
+}
+.stageNum {
+  font-size: var(--fs-label);
+  color: var(--forest);
+  margin-bottom: 0.25rem;
+}
+.stageItem h3 {
+  margin-bottom: 0.5rem;
+}
+.stageItem p:last-child {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.note {
+  max-width: 38rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--clay);
+  background: color-mix(in srgb, var(--ivory) 70%, transparent);
+  font-size: var(--fs-small);
+}
+
+/* 07 Becoming ---------------------------------------------------------------- */
+.becoming {
+  list-style: none;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
+  margin-bottom: var(--s-6);
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.becoming li {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  font-size: calc(1.125rem + var(--i) * clamp(0.45rem, 1vw, 0.875rem));
+  color: color-mix(in oklch, var(--forest) calc(55% + var(--i) * 15%), var(--ivory));
+}
+/* A small leaf between steps; it grows with the type. */
+.becoming li + li::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.44em;
+  margin-bottom: 0.34em;
+  border-radius: 0 100% 0 100%;
+  background: var(--sage);
+  transform: rotate(-38deg);
+}
+
+/* 08 Vision / Beyond ---------------------------------------------------------- */
+.visionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.reverse {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.visionIllus img,
+.futureIllus img,
+.contactIllus img {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+.ticks {
+  list-style: none;
+  margin-top: var(--s-3);
+  display: grid;
+  gap: 0.5rem;
+}
+.ticks li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 0.9rem;
+  height: 0.55rem;
+  border-radius: 0 100% 0 100%;
+  background: var(--sage);
+  transform: rotate(-20deg);
+}
+.disclaimer {
+  margin-top: var(--s-4);
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+.visionTag {
+  flex: none;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--clay);
+}
+
+/* 09 Future (forest band) ---------------------------------------------------- */
+.darkBand {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.darkBand :global(.label) {
+  color: var(--sage);
+}
+.darkBand :global(.lede) {
+  color: color-mix(in oklch, var(--ivory) 88%, var(--forest));
+}
+.darkBand .disclaimer {
+  color: color-mix(in oklch, var(--ivory) 70%, var(--forest));
+}
+.darkBand .visionTag {
+  color: var(--sage);
+}
+.darkBand :focus-visible {
+  outline-color: var(--ivory);
+}
+.futureIllus {
+  background: var(--ivory);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 12%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+.chips,
+.chipsLight {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--s-4);
+}
+.chips li,
+.chipsLight li {
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+}
+.chips li {
+  border: 1px solid color-mix(in srgb, var(--ivory) 30%, transparent);
+}
+.chipsLight {
+  margin-top: var(--s-2);
+}
+.chipsLight li {
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+}
+
+/* 10 Stories ------------------------------------------------------------------- */
+.emptyStories {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-4);
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-s);
+  max-width: 52rem;
+  color: var(--ink-2);
+}
+.emptyMark {
+  flex: none;
+  width: 8rem;
+}
+.stories {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--s-5);
+}
+.story blockquote {
+  margin: var(--s-3) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+.storyName {
+  margin-top: var(--s-2);
+  font-size: var(--fs-small);
+}
+
+/* 11 Partners ------------------------------------------------------------------ */
+.partnerTypes {
+  list-style: none;
+  margin-top: var(--s-6);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--line);
+}
+.partnerTypes li {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: var(--line);
+}
+.partnerTypes li:not(:nth-child(3n + 1)) {
+  padding-left: var(--s-4);
+  border-left: var(--line);
+}
+.partnerTypes h3 {
+  margin-bottom: 0.5rem;
+}
+.logos {
+  list-style: none;
+  margin-top: var(--s-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  align-items: center;
+}
+
+/* 12 Final CTA ------------------------------------------------------------------ */
+.final {
+  text-align: center;
+  background: var(--paper);
+}
+.finalInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.finalInner h2 {
+  max-width: 16ch;
+}
+.finalInner .status {
+  justify-content: center;
+}
+.centerLede {
+  margin-top: var(--s-3);
+  color: var(--ink-2);
+}
+/* 13 Contact --------------------------------------------------------------------- */
+.contactIllus img {
+  max-width: 22rem;
+}
+.contactCards {
+  list-style: none;
+  margin-top: var(--s-6);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+.contactCards li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: var(--s-3);
+  border-top: 2px solid var(--forest);
+}
+.contactCards li > :last-child {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: var(--s-3);
+  }
+  .heroCtas {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .heroCtas > a {
+    flex: 1 1 auto;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Desktop homepage: the content column beside the journey tree is narrower. */
+@media (min-width: 75rem) {
+  @container home-content (max-width: 68rem) {
+    .timeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--s-5);
+    }
+    .timeline::before {
+      display: none;
+    }
+  }
+}
+
+/* Responsive ----------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--s-5);
+  }
+  .timeline::before {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .split,
+  .startGrid,
+  .visionGrid,
+  .reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reverse > :first-child {
+    order: 2;
+  }
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 30rem;
+  }
+  .experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .expItem:nth-child(odd) {
+    border-right: 0;
+  }
+  .expItem:nth-child(even) {
+    padding-left: 0;
+  }
+  .partnerTypes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .partnerTypes li:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .partnerTypes li:nth-child(even) {
+    padding-left: var(--s-3);
+    border-left: var(--line);
+  }
+  .farmCard[data-wide="true"] {
+    display: block;
+  }
+  .farmCard[data-wide="true"] figure {
+    margin-bottom: var(--s-3);
+  }
+  .contactCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visionIllus,
+  .contactIllus {
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .timeline::before {
+    display: block;
+    left: 2rem;
+    right: auto;
+    top: 2rem;
+    bottom: 2rem;
+    width: 1px;
+    height: auto;
+  }
+  .stageItem {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: var(--s-3);
+    padding-bottom: var(--s-4);
+  }
+  .stageItem .glyph {
+    grid-row: span 3;
+    margin-bottom: 0;
+  }
+  /* Without the growth icon (homepage), the text takes the full width. */
+  .stageItem:not(:has(.glyph)) {
+    display: block;
+  }
+  .farmGrid,
+  .partnerTypes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .partnerTypes li:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .expItem {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .emptyStories {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,15 @@
+/* Homepage: content column + the journey tree's plate (desktop). */
+.home {
+  position: relative;
+  isolation: isolate;
+}
+.content {
+  min-width: 0;
+  container: home-content / inline-size;
+}
+@media (min-width: 75rem) {
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 36vw, 40rem);
+  }
+}
